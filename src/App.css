@@ -201,12 +201,28 @@ h2 {
   padding-bottom: 32px;
 }
 
-/* 4 cards per row. Last row keeps the same card size and sits left to right. */
+/*
+  10 cards in 3 rows, filling left to right:
+  row 1 = 4 cards, row 2 = 3 cards, row 3 = 3 cards.
+  A 12-column grid lets each card keep the same size.
+  First 4 cards span 3 columns (4 x 3 = 12).
+  The other 6 cards span 4 columns (3 x 4 = 12).
+*/
 .gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   justify-content: start;
-  gap: 24px;
+  column-gap: 24px;
+  row-gap: 32px;
+}
+
+.gallery > .card {
+  grid-column: span 3;
+  min-width: 0;
+}
+
+.gallery > .card:nth-child(n + 5) {
+  grid-column: span 4;
 }
 
 .intro {
@@ -279,6 +295,7 @@ h2 {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
+  display: block;
 }
 
 .stat-icon.eye {
@@ -306,8 +323,9 @@ h2 {
 
 /* ---------- Mobile: hamburger + slide-out menu ---------- */
 @media (max-width: 900px) {
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .gallery > .card,
+  .gallery > .card:nth-child(n + 5) {
+    grid-column: span 6;
   }
 }
 
@@ -379,8 +397,9 @@ h2 {
 
 /* Very small screens: one card per row */
 @media (max-width: 500px) {
-  .gallery {
-    grid-template-columns: 1fr;
+  .gallery > .card,
+  .gallery > .card:nth-child(n + 5) {
+    grid-column: span 12;
   }
 }
 
@@ -406,12 +425,12 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 8px 18px;
   margin: 0 0 14px;
 }
 
 .footer-nav a,
-.footer-social a,
 .footer-legal,
 .footer-meta {
   color: #555555;
@@ -419,11 +438,32 @@ h2 {
   font-size: 14px;
 }
 
-.footer-nav a:hover,
-.footer-social a:hover {
+.footer-nav a:hover {
   color: #ff6b00;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #222222;
+  text-decoration: none;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.social-link:hover {
+  color: #ff6b00;
+  background: #fff4eb;
 }
 
 .footer-legal,
