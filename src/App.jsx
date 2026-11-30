@@ -22,10 +22,10 @@ function App() {
 
       <section id="home" className="home-section">
         <h1>Dynamic Image Gallery</h1>
-          <p className="intro">
-            Browse landscapes, shores, and night skies. Type a title or place
-            in the search bar to find a photo.
-          </p>
+        <p className="intro">
+          Browse landscapes, shores, and night skies. Type a title or place
+          in the search bar to find a photo.
+        </p>
         {visibleImages.length === 0 ? (
           <p className="no-results">No images match your search.</p>
         ) : (
@@ -37,6 +37,8 @@ function App() {
                   url={image.url}
                   title={image.title}
                   description={image.description}
+                  likes={image.likes}
+                  views={image.views}
                 />
               )
             })}
@@ -48,7 +50,7 @@ function App() {
         <>
           <h2>Collection</h2>
           <p>
-            Nine scenes from mountains, forests, coasts, and deserts. Each card
+            Ten scenes from mountains, forests, coasts, and deserts. Each card
             has a photo, a short title, and a line about the place.
           </p>
         </>
@@ -77,6 +79,38 @@ function App() {
           <p>Address: 6, Gallery Street, Bangalore, India</p>
         </>
       </section>
+
+      <footer className="site-footer">
+        <>
+          <p className="footer-brand">Image Gallery</p>
+          <nav className="footer-nav" aria-label="Footer">
+            <a href="#home">Browse</a>
+            <a href="#collection">Collection</a>
+            <a href="#story">Our Story</a>
+            <a href="#connect">Get in Touch</a>
+            <a href="#story">Journal</a>
+            <a href="#connect">Help</a>
+          </nav>
+          <p className="footer-social">
+            <a href="https://x.com" target="_blank" rel="noreferrer">
+              X
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer">
+              Facebook
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noreferrer">
+              Pinterest
+            </a>
+          </p>
+          <p className="footer-legal">
+            © 2026 Image Gallery · Guidelines · Privacy · Cookies
+          </p>
+          <p className="footer-meta">Careers · Topics · Places · Guides</p>
+        </>
+      </footer>
     </>
   )
 }
