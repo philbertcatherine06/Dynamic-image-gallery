@@ -1,6 +1,6 @@
 // This array is the gallery data.
 // Each object is one image card: url, title, and description.
-// likes / views are used on the first eight cards.
+// likes / views are used on the first two rows (8 cards).
 // To add a new card, copy one object, change the values, and give it a new id.
 
 const images = [

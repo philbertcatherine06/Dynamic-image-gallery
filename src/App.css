@@ -201,28 +201,68 @@ h2 {
   padding-bottom: 32px;
 }
 
-/*
-  10 cards in 3 rows, filling left to right:
-  row 1 = 4 cards, row 2 = 3 cards, row 3 = 3 cards.
-  A 12-column grid lets each card keep the same size.
-  First 4 cards span 3 columns (4 x 3 = 12).
-  The other 6 cards span 4 columns (3 x 4 = 12).
-*/
+/* First two rows: 4 equal cards. Extra cards stay the same size. */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: start;
-  column-gap: 24px;
-  row-gap: 32px;
+  gap: 24px;
 }
 
-.gallery > .card {
-  grid-column: span 3;
-  min-width: 0;
+/*
+  Third row: 10 photos in a strip that slides left automatically.
+  Photos move left to right. The list is drawn twice so the loop has no jump.
+*/
+.marquee {
+  overflow: hidden;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 28px 0 24px;
 }
 
-.gallery > .card:nth-child(n + 5) {
-  grid-column: span 4;
+.marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: marquee-right 28s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  width: 170px;
+  text-align: center;
+}
+
+.marquee-image {
+  width: 170px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.marquee-name {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111111;
+}
+
+/* Start off to the left, then slide toward the right. */
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .intro {
@@ -323,9 +363,8 @@ h2 {
 
 /* ---------- Mobile: hamburger + slide-out menu ---------- */
 @media (max-width: 900px) {
-  .gallery > .card,
-  .gallery > .card:nth-child(n + 5) {
-    grid-column: span 6;
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -397,9 +436,8 @@ h2 {
 
 /* Very small screens: one card per row */
 @media (max-width: 500px) {
-  .gallery > .card,
-  .gallery > .card:nth-child(n + 5) {
-    grid-column: span 12;
+  .gallery {
+    grid-template-columns: 1fr;
   }
 }
 
